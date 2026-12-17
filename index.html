@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#090817">
+  <meta name="description"
+        content="CallMate - Talk naturally. Learn confidently.">
+
+  <title>CallMate</title>
+
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">☎</span>
+    <span>CallMate</span>
+  </div>
+  <span class="online-dot">● Online</span>
+</header>
+
+<main>
+
+  <!-- HOME SCREEN -->
+  <section id="homeScreen" class="screen active">
+
+    <div class="hero">
+      <div class="hero-icon">☎</div>
+      <p class="eyebrow">YOUR AI VOICE PARTNER</p>
+      <h1>Talk Naturally.<br>
+        <span>Learn Confidently.</span>
+      </h1>
+      <p class="subtitle">
+        Practice conversations and improve your
+        communication skills with Riya.
+      </p>
+    </div>
+
+    <div class="setup-card">
+
+      <label for="topic">Choose conversation topic</label>
+      <select id="topic">
+        <option>Daily Conversation</option>
+        <option>Job Interview</option>
+        <option>Travel</option>
+        <option>Friends</option>
+        <option>Education</option>
+        <option>Business</option>
+        <option>General Communication</option>
+        <option>Self Introduction</option>
+        <option>College Life</option>
+        <option>Professional Communication</option>
+      </select>
+
+      <label for="level">Learning level</label>
+      <select id="level">
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+      </select>
+
+      <label for="language">Conversation language</label>
+      <select id="language">
+        <option value="auto">Automatic detection</option>
+        <option value="english">English</option>
+        <option value="tamil">Tamil</option>
+        <option value="thanglish">Thanglish</option>
+      </select>
+
+      <button id="startBtn" class="primary-btn">
+        <span>☎</span> Start a Call
+      </button>
+
+    </div>
+
+    <div class="features">
+      <div>🌍 <span>Multilingual</span></div>
+      <div>🎙️ <span>Voice Practice</span></div>
+      <div>📚 <span>Learn English</span></div>
+    </div>
+
+  </section>
+
+
+  <!-- INCOMING CALL -->
+  <section id="incomingScreen" class="screen center-screen">
+
+    <p class="eyebrow">INCOMING CALL</p>
+
+    <div class="avatar pulse">
+      <span>R</span>
+    </div>
+
+    <h1>Riya</h1>
+    <p class="subtitle">CallMate Voice Partner</p>
+
+    <p class="calling-text">Incoming voice call...</p>
+
+    <div class="call-actions">
+      <button id="declineBtn" class="round-btn decline">
+        ✕
+      </button>
+
+      <button id="answerBtn" class="round-btn answer">
+        ☎
+      </button>
+    </div>
+
+    <p class="action-caption">
+      Decline <span>Answer</span>
+    </p>
+
+  </section>
+
+
+  <!-- ACTIVE CALL -->
+  <section id="callScreen" class="screen center-screen">
+
+    <div class="call-top">
+      <span class="online-dot">● Connected</span>
+      <span id="callTimer">00:00</span>
+    </div>
+
+    <div class="avatar call-avatar">
+      <span>R</span>
+    </div>
+
+    <h1>Riya</h1>
+    <p class="subtitle">Your AI conversation partner</p>
+
+    <div class="voice-status">
+      <div id="wave" class="wave">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+
+      <p id="statusText">Connecting...</p>
+    </div>
+
+    <div class="transcript">
+      <p class="transcript-heading">CONVERSATION</p>
+      <div id="transcript"></div>
+    </div>
+
+    <div class="audio-settings">
+      <label for="outputMode">Audio output</label>
+      <select id="outputMode">
+        <option value="normal">Normal call</option>
+        <option value="speaker">Speaker</option>
+        <option value="bluetooth">Bluetooth</option>
+      </select>
+
+      <label for="volume">Volume</label>
+      <input type="range" id="volume"
+             min="0" max="1" step="0.1" value="1">
+    </div>
+
+    <div class="controls">
+
+      <button id="muteBtn" class="control-btn">
+        <span>🎙️</span>
+        <small>Mute</small>
+      </button>
+
+      <button id="holdBtn" class="control-btn">
+        <span>Ⅱ</span>
+        <small>Hold</small>
+      </button>
+
+      <button id="repeatBtn" class="control-btn">
+        <span>↻</span>
+        <small>Repeat</small>
+      </button>
+
+      <button id="keypadBtn" class="control-btn">
+        <span>▦</span>
+        <small>Keypad</small>
+      </button>
+
+    </div>
+
+    <button id="speakBtn" class="primary-btn speak-btn">
+      🎙️ Speak
+    </button>
+
+    <button id="endBtn" class="end-btn">
+      ☎ End Call
+    </button>
+
+    <div id="keypad" class="keypad hidden">
+      <div id="keypadDisplay"></div>
+      <div class="keypad-grid">
+        <button>1</button><button>2</button><button>3</button>
+        <button>4</button><button>5</button><button>6</button>
+        <button>7</button><button>8</button><button>9</button>
+        <button>*</button><button>0</button><button>#</button>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ENDED SCREEN -->
+  <section id="endedScreen" class="screen center-screen">
+
+    <div class="ended-icon">✓</div>
+
+    <h1>Call Ended</h1>
+    <p class="subtitle">
+      Great job! Keep practising your communication.
+    </p>
+
+    <p id="finalDuration"></p>
+
+    <button id="homeBtn" class="primary-btn">
+      Back to Home
+    </button>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>CallMate © 2026</p>
+  <p>Talk Naturally. Learn Confidently.</p>
+</footer>
+
+<script src="/app.js"></script>
+
+</body>
+</html>
