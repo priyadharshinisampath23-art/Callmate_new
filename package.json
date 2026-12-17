@@ -1,0 +1,20 @@
+
+{
+  "name": "callmate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CallMate - AI Voice Conversation and English Speaking Practice",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "start": "node api-server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "vercel": "^48.0.0"
+  }
+}
